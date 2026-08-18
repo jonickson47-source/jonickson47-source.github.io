@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7072359161215647" crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brasil Toolkit — Essential tools for foreigners in Brazil</title>
+<style>
+  :root{
+    --ink:#1b1f3b;
+    --paper:#faf7ef;
+    --paper-alt:#f0ead9;
+    --orange:#e2711d;
+    --blue:#2b4c7e;
+    --line:#d8d2c2;
+    --red:#b4392c;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    line-height:1.5;
+  }
+  h1,h2,h3{font-family:'Arial Black', Arial, sans-serif;font-weight:900;margin:0;letter-spacing:-0.01em;}
+  .mono{font-family:'Courier New', ui-monospace, monospace;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
+
+  .hazard{height:8px;width:100%;background:repeating-linear-gradient(135deg, var(--orange) 0 14px, var(--ink) 14px 28px);}
+  header{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:2px solid var(--ink);}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0;}
+  .brand{display:flex;align-items:center;gap:10px;font-size:1.1rem;text-transform:uppercase;letter-spacing:.02em;}
+  .brand-mark{width:32px;height:32px;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:900;font-family:'Arial Black',sans-serif;}
+  .nav-right{display:flex;align-items:center;gap:22px;}
+  nav.links{display:flex;gap:20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.03em;}
+  nav.links a{color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;padding-bottom:2px;}
+  nav.links a:hover{border-bottom-color:var(--orange);}
+
+  .lang-toggle{display:flex;border:2px solid var(--ink);font-family:'Courier New',monospace;font-size:.75rem;font-weight:700;}
+  .lang-toggle button{background:var(--paper);border:none;padding:6px 12px;cursor:pointer;color:var(--ink);}
+  .lang-toggle button.active{background:var(--ink);color:var(--paper);}
+
+  .ad-slot{border:1px dashed var(--line);background:repeating-linear-gradient(45deg, var(--paper-alt), var(--paper-alt) 10px, var(--paper) 10px, var(--paper) 20px);color:#9a8f74;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;text-align:center;}
+  .ad-top{margin:18px 0;min-height:90px;}
+  .ad-inline{margin:48px 0;min-height:120px;}
+  .ad-side{min-height:250px;}
+
+  .hero{padding:56px 0 0;}
+  .ticket{position:relative;border:2px solid var(--ink);background:#fff;display:grid;grid-template-columns:1fr 220px;margin-top:20px;}
+  @media (max-width:700px){ .ticket{grid-template-columns:1fr;} }
+  .ticket-main{padding:36px;border-right:2px dashed var(--ink);}
+  @media (max-width:700px){ .ticket-main{border-right:none;border-bottom:2px dashed var(--ink);} }
+  .ticket-stub{padding:28px;display:flex;flex-direction:column;justify-content:space-between;background:var(--paper-alt);}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--red);border:1px solid var(--red);padding:4px 10px;margin-bottom:18px;font-family:'Courier New',monospace;font-weight:700;}
+  .hero h1{font-size:clamp(2rem,4.6vw,3.1rem);line-height:1.02;max-width:15ch;text-transform:uppercase;}
+  .hero p.sub{max-width:52ch;margin-top:16px;font-size:1rem;color:#464645;}
+  .barcode{height:44px;background:repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 5px, var(--ink) 5px 6px, transparent 6px 10px);}
+  .stub-label{font-family:'Courier New',monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:#6b6353;}
+  .stub-value{font-family:'Courier New',monospace;font-size:1rem;font-weight:700;margin-top:2px;}
+
+  .tools-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--ink);border:2px solid var(--ink);margin:40px 0 8px;}
+  @media (max-width:900px){ .tools-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:480px){ .tools-grid{grid-template-columns:1fr;} }
+  .tool-tab{background:var(--paper);padding:15px 16px;cursor:pointer;font-size:.82rem;font-weight:700;text-transform:uppercase;display:flex;align-items:center;gap:8px;transition:background .15s;letter-spacing:.02em;}
+  .tool-tab .num{font-family:'Courier New',monospace;font-size:.7rem;color:var(--orange);border:1px solid var(--orange);border-radius:50%;width:19px;height:19px;display:flex;align-items:center;justify-content:center;flex:none;}
+  .tool-tab.active{background:var(--blue);color:#fff;}
+  .tool-tab.active .num{border-color:#fff;color:#fff;}
+  .tool-tab:not(.active):hover{background:var(--paper-alt);}
+
+  section.panel{display:none;border:2px solid var(--ink);border-top:none;padding:36px;background:#fff;}
+  section.panel.active{display:block;}
+  .panel h2{font-size:1.4rem;margin-bottom:6px;text-transform:uppercase;}
+  .panel .desc{color:#5a5245;font-size:.9rem;margin-bottom:26px;max-width:60ch;}
+
+  .converter-row{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap;}
+  .field{display:flex;flex-direction:column;gap:6px;}
+  .field label{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:#7a715c;font-family:'Courier New',monospace;}
+  input[type=number], input[type=date], select{font-family:'Courier New',monospace;font-size:1rem;padding:10px 12px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);min-width:140px;}
+  select{cursor:pointer;}
+  .swap-btn{width:40px;height:40px;border:2px solid var(--ink);background:var(--paper);cursor:pointer;font-size:1rem;flex:none;}
+  .swap-btn:hover{background:var(--ink);color:var(--paper);}
+  .result-box{margin-top:26px;padding:20px 24px;border:2px dashed var(--blue);background:rgba(43,76,126,.05);}
+  .result-box .amt{font-family:'Arial Black',sans-serif;font-weight:900;font-size:2rem;color:var(--blue);}
+  .result-box .rate-note{font-size:.78rem;color:#6b6353;margin-top:6px;font-family:'Courier New',monospace;}
+  .status-note{font-size:.72rem;color:#9a8f74;margin-top:10px;font-family:'Courier New',monospace;}
+
+  .visa-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:520px;}
+  @media (max-width:520px){.visa-grid{grid-template-columns:1fr;}}
+  .gauge{height:26px;border:2px solid var(--ink);background:var(--paper-alt);position:relative;overflow:hidden;margin-top:14px;}
+  .gauge-fill{height:100%;background:var(--blue);transition:width .3s;}
+  .gauge-fill.warn{background:var(--orange);}
+  .gauge-fill.over{background:var(--red);}
+  .visa-numbers{display:flex;justify-content:space-between;margin-top:8px;font-size:.76rem;color:#6b6353;font-family:'Courier New',monospace;}
+  .visa-headline{font-family:'Arial Black',sans-serif;font-weight:900;font-size:1.6rem;margin-top:18px;}
+  .visa-note{font-size:.8rem;color:#5a5245;margin-top:10px;max-width:56ch;}
+
+  .checklist{list-style:none;padding:0;margin:0;}
+  .checklist li{display:grid;grid-template-columns:28px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);}
+  .checklist li:last-child{border-bottom:none;}
+  .checklist .stepnum{font-family:'Arial Black',sans-serif;color:var(--orange);font-size:1rem;}
+  .checklist h4{font-size:.95rem;margin:0 0 4px;text-transform:uppercase;}
+  .checklist p{margin:0;font-size:.86rem;color:#5a5245;}
+  .tag{display:inline-block;font-size:.62rem;text-transform:uppercase;letter-spacing:.06em;border:1px solid var(--blue);color:var(--blue);padding:1px 7px;margin-left:8px;vertical-align:middle;font-family:'Courier New',monospace;}
+
+  .num-table{width:100%;border-collapse:collapse;font-family:'Courier New',monospace;font-size:.88rem;}
+  .num-table td{padding:10px 8px;border-bottom:1px solid var(--line);}
+  .num-table tr:last-child td{border-bottom:none;}
+  .num-table td.svc{font-weight:700;text-transform:uppercase;}
+  .num-table td.num-val{color:var(--red);font-weight:700;text-align:right;}
+
+  .measure-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;}
+  @media (max-width:640px){.measure-grid{grid-template-columns:1fr;}}
+  .measure-block h4{font-size:.85rem;text-transform:uppercase;margin-bottom:10px;color:var(--blue);}
+  .size-table{width:100%;border-collapse:collapse;font-family:'Courier New',monospace;font-size:.82rem;}
+  .size-table td,.size-table th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left;}
+
+  main{position:relative;z-index:1;}
+  .content-with-sidebar{display:grid;grid-template-columns:1fr 300px;gap:40px;margin-top:8px;}
+  @media (max-width:900px){ .content-with-sidebar{grid-template-columns:1fr;} .sidebar{order:2;} }
+
+  footer{border-top:2px solid var(--ink);margin-top:70px;padding:28px 0 60px;font-size:.76rem;color:#6b6353;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-family:'Courier New',monospace;}
+</style>
+</head>
+<body>
+
+<div class="hazard"></div>
+<header>
+  <div class="wrap nav">
+    <div class="brand"><div class="brand-mark">BR</div>Brasil Toolkit</div>
+    <div class="nav-right">
+      <nav class="links">
+        <a href="#tools" data-i18n="nav_tools">Tools</a>
+        <a href="#guide" data-i18n="nav_guide">Guide</a>
+      </nav>
+      <div class="lang-toggle">
+        <button data-lang="en" class="active">EN</button>
+        <button data-lang="es">ES</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="ad-slot ad-top" data-i18n="ad_label">Advertisement — 728×90</div>
+
+    <section class="hero">
+      <span class="eyebrow" data-i18n="eyebrow">For foreigners in Brazil</span>
+      <div class="ticket">
+        <div class="ticket-main">
+          <h1 data-i18n="hero_h1">The paperwork, sorted.</h1>
+          <p class="sub" data-i18n="hero_sub">Five tools built for anyone living in, visiting, or moving to Brazil: currency, visa days, bureaucracy, measurements, and emergency numbers — all in one place.</p>
+        </div>
+        <div class="ticket-stub">
+          <div>
+            <div class="stub-label" data-i18n="stub_dest">Destination</div>
+            <div class="stub-value">BRASIL</div>
+          </div>
+          <div>
+            <div class="stub-label" data-i18n="stub_class">Class</div>
+            <div class="stub-value" data-i18n="stub_class_val">Visitor / Resident</div>
+          </div>
+          <div class="barcode"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="content-with-sidebar">
+      <div>
+        <div class="tools-grid" id="tools">
+          <div class="tool-tab active" data-panel="conv"><span class="num">1</span><span data-i18n="tab_conv">Currency</span></div>
+          <div class="tool-tab" data-panel="visa"><span class="num">2</span><span data-i18n="tab_visa">Visa days</span></div>
+          <div class="tool-tab" data-panel="guide"><span class="num">3</span><span data-i18n="tab_guide">Bureaucracy</span></div>
+          <div class="tool-tab" data-panel="measure"><span class="num">4</span><span data-i18n="tab_measure">Measurements</span></div>
+          <div class="tool-tab" data-panel="emerg"><span class="num">5</span><span data-i18n="tab_emerg">Emergency #s</span></div>
+        </div>
+
+        <section class="panel active" id="panel-conv">
+          <h2 data-i18n="conv_h2">Currency converter</h2>
+          <p class="desc" data-i18n="conv_desc">Live exchange rates for turning reais into your home currency, or the other way around.</p>
+          <div class="converter-row">
+            <div class="field"><label data-i18n="conv_amount">Amount</label><input type="number" id="amt" value="100" min="0" step="any"></div>
+            <div class="field"><label data-i18n="conv_from">From</label><select id="from"></select></div>
+            <button class="swap-btn" id="swap" title="Swap">⇄</button>
+            <div class="field"><label data-i18n="conv_to">To</label><select id="to"></select></div>
+          </div>
+          <div class="result-box">
+            <div class="amt" id="result">—</div>
+            <div class="rate-note" id="rateNote" data-i18n="conv_fetching">Fetching current rate…</div>
+          </div>
+          <div class="status-note" id="statusNote"></div>
+        </section>
+
+        <section class="panel" id="panel-visa">
+          <h2 data-i18n="visa_h2">Visa day counter</h2>
+          <p class="desc" data-i18n="visa_desc">Most nationalities can stay in Brazil visa-free for up to 90 days per entry, extendable once for another 90 — capped at 180 days in any 12-month period. Check your nationality's specific rule.</p>
+          <div class="visa-grid">
+            <div class="field"><label data-i18n="visa_entry">Date you entered Brazil</label><input type="date" id="entryDate"></div>
+            <div class="field"><label data-i18n="visa_allowed">Allowed stay (days)</label>
+              <select id="allowedDays">
+                <option value="90" data-i18n="visa_opt90">90 days (standard)</option>
+                <option value="180" data-i18n="visa_opt180">180 days (with extension)</option>
+              </select>
+            </div>
+          </div>
+          <div class="visa-result" id="visaResult" style="display:none;">
+            <div class="visa-headline" id="visaHeadline"></div>
+            <div class="gauge"><div class="gauge-fill" id="gaugeFill" style="width:0%"></div></div>
+            <div class="visa-numbers"><span id="dayCount"></span><span id="dueDate"></span></div>
+          </div>
+          <p class="visa-note" data-i18n="visa_disclaimer">This is a general guideline, not legal advice. Overstaying can result in fines or entry bans — confirm your situation with the Polícia Federal or a licensed immigration lawyer.</p>
+        </section>
+
+        <section class="panel" id="panel-guide">
+          <h2 id="guide" data-i18n="guide_h2">Bureaucracy guide</h2>
+          <p class="desc" data-i18n="guide_desc">The core documents most foreigners need, roughly in the order you'll need them.</p>
+          <ul class="checklist">
+            <li><div class="stepnum">01</div><div>
+              <h4 data-i18n="g1_h">CPF <span class="tag" data-i18n="g1_tag">first step</span></h4>
+              <p data-i18n="g1_p">Your taxpayer ID. Required for almost everything: opening a bank account, signing a lease, buying a SIM card, getting paid. Apply free online via Receita Federal or at any Banco do Brasil / Correios branch with your passport.</p>
+            </div></li>
+            <li><div class="stepnum">02</div><div>
+              <h4 data-i18n="g2_h">RNM (Registro Nacional Migratório) <span class="tag" data-i18n="g2_tag">long-term stays</span></h4>
+              <p data-i18n="g2_p">Your foreign resident ID card, needed if you're staying longer than a tourist visa allows. Applied for through the Polícia Federal after your visa is approved by the Ministry of Justice.</p>
+            </div></li>
+            <li><div class="stepnum">03</div><div>
+              <h4 data-i18n="g3_h">Comprovante de residência</h4>
+              <p data-i18n="g3_p">A proof-of-address document (utility bill, lease) that nearly every registration process asks for. If it's not in your name, you can usually use a declaração with the owner's signature.</p>
+            </div></li>
+            <li><div class="stepnum">04</div><div>
+              <h4 data-i18n="g4_h">Conta bancária</h4>
+              <p data-i18n="g4_p">A local bank account, usually requiring a CPF, proof of address and, depending on the bank, an RNM. Digital banks like Nubank and Inter are commonly more foreigner-friendly than traditional banks.</p>
+            </div></li>
+            <li><div class="stepnum">05</div><div>
+              <h4 data-i18n="g5_h">CNH or IDP <span class="tag" data-i18n="g5_tag">if driving</span></h4>
+              <p data-i18n="g5_p">Tourists can often drive on a valid International Driving Permit alongside their home license for up to 180 days; residents eventually need a Brazilian CNH.</p>
+            </div></li>
+          </ul>
+        </section>
+
+        <section class="panel" id="panel-measure">
+          <h2 data-i18n="meas_h2">Measurements &amp; sizes</h2>
+          <p class="desc" data-i18n="meas_desc">Brazil uses the metric system and different clothing sizes — quick references below.</p>
+          <div class="measure-grid">
+            <div class="measure-block">
+              <h4 data-i18n="meas_temp">Temperature</h4>
+              <div class="converter-row">
+                <div class="field"><label data-i18n="meas_f">°F</label><input type="number" id="tempF" value="77"></div>
+                <div class="field"><label data-i18n="meas_c">°C</label><input type="number" id="tempC" value="25"></div>
+              </div>
+              <h4 style="margin-top:24px;" data-i18n="meas_dist">Distance</h4>
+              <div class="converter-row">
+                <div class="field"><label data-i18n="meas_mi">Miles</label><input type="number" id="miles" value="1"></div>
+                <div class="field"><label data-i18n="meas_km">Km</label><input type="number" id="km" value="1.61"></div>
+              </div>
+            </div>
+            <div class="measure-block">
+              <h4 data-i18n="meas_clothes">Clothing sizes (approx.)</h4>
+              <table class="size-table">
+                <tr><th data-i18n="meas_us">US</th><th data-i18n="meas_br">Brazil</th><th data-i18n="meas_eu">EU</th></tr>
+                <tr><td>XS</td><td>36</td><td>34</td></tr>
+                <tr><td>S</td><td>38</td><td>36</td></tr>
+                <tr><td>M</td><td>40</td><td>38</td></tr>
+                <tr><td>L</td><td>42</td><td>40</td></tr>
+                <tr><td>XL</td><td>44</td><td>42</td></tr>
+              </table>
+              <h4 style="margin-top:20px;" data-i18n="meas_shoes">Shoe sizes (approx.)</h4>
+              <table class="size-table">
+                <tr><th data-i18n="meas_us">US</th><th data-i18n="meas_br">Brazil</th></tr>
+                <tr><td>7</td><td>38</td></tr>
+                <tr><td>8</td><td>39</td></tr>
+                <tr><td>9</td><td>40</td></tr>
+                <tr><td>10</td><td>41</td></tr>
+                <tr><td>11</td><td>43</td></tr>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" id="panel-emerg">
+          <h2 data-i18n="emerg_h2">Emergency &amp; useful numbers</h2>
+          <p class="desc" data-i18n="emerg_desc">Free to call from any phone, including without a Brazilian SIM in most cases.</p>
+          <table class="num-table">
+            <tr><td class="svc" data-i18n="e_police">Police</td><td class="num-val">190</td></tr>
+            <tr><td class="svc" data-i18n="e_ambulance">Ambulance (SAMU)</td><td class="num-val">192</td></tr>
+            <tr><td class="svc" data-i18n="e_fire">Fire department</td><td class="num-val">193</td></tr>
+            <tr><td class="svc" data-i18n="e_touristpolice">Tourist police (Rio)</td><td class="num-val">3399-7170</td></tr>
+            <tr><td class="svc" data-i18n="e_federalpolice">Federal Police (immigration)</td><td class="num-val">194</td></tr>
+            <tr><td class="svc" data-i18n="e_civildefense">Civil defense</td><td class="num-val">199</td></tr>
+          </table>
+        </section>
+
+        <div class="ad-slot ad-inline" data-i18n="ad_label">Advertisement — 728×90</div>
+      </div>
+
+      <aside class="sidebar">
+        <div class="ad-slot ad-side" data-i18n="ad_side_label">Advertisement<br>300×250</div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;width:100%;flex-wrap:wrap;gap:10px;">
+    <span data-i18n="footer_left">Brasil Toolkit — informational only, not legal or financial advice.</span>
+    <span data-i18n="footer_right">Exchange rates via a public rates API, refreshed on load.</span>
+  </div>
+</footer>
+
+<script>
+  const TRANSLATIONS = {
+    en: {
+      nav_tools:"Tools", nav_guide:"Guide",
+      ad_label:"Advertisement — 728×90", ad_side_label:"Advertisement<br>300×250",
+      eyebrow:"For foreigners in Brazil",
+      hero_h1:"The paperwork, sorted.",
+      hero_sub:"Five tools built for anyone living in, visiting, or moving to Brazil: currency, visa days, bureaucracy, measurements, and emergency numbers — all in one place.",
+      stub_dest:"Destination", stub_class:"Class", stub_class_val:"Visitor / Resident",
+      tab_conv:"Currency", tab_visa:"Visa days", tab_guide:"Bureaucracy", tab_measure:"Measurements", tab_emerg:"Emergency #s",
+      conv_h2:"Currency converter", conv_desc:"Live exchange rates for turning reais into your home currency, or the other way around.",
+      conv_amount:"Amount", conv_from:"From", conv_to:"To", conv_fetching:"Fetching current rate…",
+      visa_h2:"Visa day counter",
+      visa_desc:"Most nationalities can stay in Brazil visa-free for up to 90 days per entry, extendable once for another 90 — capped at 180 days in any 12-month period. Check your nationality's specific rule.",
+      visa_entry:"Date you entered Brazil", visa_allowed:"Allowed stay (days)",
+      visa_opt90:"90 days (standard)", visa_opt180:"180 days (with extension)",
+      visa_disclaimer:"This is a general guideline, not legal advice. Overstaying can result in fines or entry bans — confirm your situation with the Polícia Federal or a licensed immigration lawyer.",
+      guide_h2:"Bureaucracy guide", guide_desc:"The core documents most foreigners need, roughly in the order you'll need them.",
+      g1_h:"CPF", g1_tag:"first step",
+      g1_p:"Your taxpayer ID. Required for almost everything: opening a bank account, signing a lease, buying a SIM card, getting paid. Apply free online via Receita Federal or at any Banco do Brasil / Correios branch with your passport.",
+      g2_h:"RNM (Registro Nacional Migratório)", g2_tag:"long-term stays",
+      g2_p:"Your foreign resident ID card, needed if you're staying longer than a tourist visa allows. Applied for through the Polícia Federal after your visa is approved by the Ministry of Justice.",
+      g3_h:"Comprovante de residência",
+      g3_p:"A proof-of-address document (utility bill, lease) that nearly every registration process asks for. If it's not in your name, you can usually use a declaração with the owner's signature.",
+      g4_h:"Conta bancária",
+      g4_p:"A local bank account, usually requiring a CPF, proof of address and, depending on the bank, an RNM. Digital banks like Nubank and Inter are commonly more foreigner-friendly than traditional banks.",
+      g5_h:"CNH or IDP", g5_tag:"if driving",
+      g5_p:"Tourists can often drive on a valid International Driving Permit alongside their home license for up to 180 days; residents eventually need a Brazilian CNH.",
+      meas_h2:"Measurements & sizes", meas_desc:"Brazil uses the metric system and different clothing sizes — quick references below.",
+      meas_temp:"Temperature", meas_f:"°F", meas_c:"°C", meas_dist:"Distance", meas_mi:"Miles", meas_km:"Km",
+      meas_clothes:"Clothing sizes (approx.)", meas_shoes:"Shoe sizes (approx.)", meas_us:"US", meas_br:"Brazil", meas_eu:"EU",
+      emerg_h2:"Emergency & useful numbers", emerg_desc:"Free to call from any phone, including without a Brazilian SIM in most cases.",
+      e_police:"Police", e_ambulance:"Ambulance (SAMU)", e_fire:"Fire department",
+      e_touristpolice:"Tourist police (Rio)", e_federalpolice:"Federal Police (immigration)", e_civildefense:"Civil defense",
+      footer_left:"Brasil Toolkit — informational only, not legal or financial advice.",
+      footer_right:"Exchange rates via a public rates API, refreshed on load."
+    },
+    es: {
+      nav_tools:"Herramientas", nav_guide:"Guía",
+      ad_label:"Anuncio — 728×90", ad_side_label:"Anuncio<br>300×250",
+      eyebrow:"Para extranjeros en Brasil",
+      hero_h1:"Los trámites, resueltos.",
+      hero_sub:"Cinco herramientas para quien vive, visita o se muda a Brasil: moneda, días de visa, trámites, medidas y números de emergencia — todo en un solo lugar.",
+      stub_dest:"Destino", stub_class:"Clase", stub_class_val:"Visitante / Residente",
+      tab_conv:"Moneda", tab_visa:"Días de visa", tab_guide:"Trámites", tab_measure:"Medidas", tab_emerg:"Emergencias",
+      conv_h2:"Conversor de moneda", conv_desc:"Tasas de cambio en vivo para convertir reales a tu moneda local, o viceversa.",
+      conv_amount:"Monto", conv_from:"De", conv_to:"A", conv_fetching:"Obteniendo tasa actual…",
+      visa_h2:"Contador de días de visa",
+      visa_desc:"La mayoría de nacionalidades pueden permanecer en Brasil sin visa hasta 90 días por entrada, prorrogable una vez por otros 90 — con un tope de 180 días en cualquier período de 12 meses. Verifica la regla específica de tu nacionalidad.",
+      visa_entry:"Fecha de entrada a Brasil", visa_allowed:"Estancia permitida (días)",
+      visa_opt90:"90 días (estándar)", visa_opt180:"180 días (con prórroga)",
+      visa_disclaimer:"Esto es una guía general, no asesoría legal. Exceder la estancia puede resultar en multas o prohibiciones de entrada — confirma tu situación con la Policía Federal o un abogado de inmigración.",
+      guide_h2:"Guía de trámites", guide_desc:"Los documentos principales que la mayoría de extranjeros necesita, en el orden aproximado en que los necesitarás.",
+      g1_h:"CPF", g1_tag:"primer paso",
+      g1_p:"Tu identificación fiscal. Se requiere para casi todo: abrir una cuenta bancaria, firmar un contrato de alquiler, comprar un chip, cobrar. Solicítalo gratis en línea vía Receita Federal o en cualquier sucursal de Banco do Brasil / Correios con tu pasaporte.",
+      g2_h:"RNM (Registro Nacional Migratorio)", g2_tag:"estancias largas",
+      g2_p:"Tu carné de residente extranjero, necesario si te quedas más tiempo del que permite una visa de turista. Se solicita en la Policía Federal después de que tu visa sea aprobada por el Ministerio de Justicia.",
+      g3_h:"Comprobante de domicilio",
+      g3_p:"Un documento que certifica tu dirección (factura de servicios, contrato de alquiler) que casi todo trámite pide. Si no está a tu nombre, normalmente puedes usar una declaración firmada por el propietario.",
+      g4_h:"Cuenta bancaria",
+      g4_p:"Una cuenta bancaria local, que suele requerir CPF, comprobante de domicilio y, según el banco, el RNM. Bancos digitales como Nubank e Inter suelen ser más accesibles para extranjeros que los bancos tradicionales.",
+      g5_h:"CNH o IDP", g5_tag:"si vas a conducir",
+      g5_p:"Los turistas suelen poder conducir con un Permiso Internacional de Conducir válido junto a su licencia de origen hasta por 180 días; los residentes eventualmente necesitan una CNH brasileña.",
+      meas_h2:"Medidas y tallas", meas_desc:"Brasil usa el sistema métrico y tallas de ropa diferentes — referencias rápidas abajo.",
+      meas_temp:"Temperatura", meas_f:"°F", meas_c:"°C", meas_dist:"Distancia", meas_mi:"Millas", meas_km:"Km",
+      meas_clothes:"Tallas de ropa (aprox.)", meas_shoes:"Tallas de zapatos (aprox.)", meas_us:"EE.UU.", meas_br:"Brasil", meas_eu:"UE",
+      emerg_h2:"Números de emergencia y útiles", emerg_desc:"Llamada gratuita desde cualquier teléfono, incluso sin chip brasileño en la mayoría de los casos.",
+      e_police:"Policía", e_ambulance:"Ambulancia (SAMU)", e_fire:"Bomberos",
+      e_touristpolice:"Policía turística (Río)", e_federalpolice:"Policía Federal (inmigración)", e_civildefense:"Defensa civil",
+      footer_left:"Brasil Toolkit — solo información, no es asesoría legal ni financiera.",
+      footer_right:"Tasas de cambio vía una API pública, actualizadas al cargar."
+    }
+  };
+
+  let currentLang = 'en';
+  function applyLang(lang){
+    currentLang = lang;
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach(el=>{
+      const key = el.getAttribute('data-i18n');
+      const val = TRANSLATIONS[lang][key];
+      if(val !== undefined) el.innerHTML = val;
+    });
+    document.querySelectorAll('.lang-toggle button').forEach(b=>{
+      b.classList.toggle('active', b.dataset.lang === lang);
+    });
+  }
+  document.querySelectorAll('.lang-toggle button').forEach(btn=>{
+    btn.addEventListener('click', ()=> applyLang(btn.dataset.lang));
+  });
+
+  const tabs = document.querySelectorAll('.tool-tab');
+  const panels = document.querySelectorAll('.panel');
+  tabs.forEach(tab=>{
+    tab.addEventListener('click', ()=>{
+      tabs.forEach(t=>t.classList.remove('active'));
+      panels.forEach(p=>p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('panel-'+tab.dataset.panel).classList.add('active');
+    });
+  });
+
+  const currencies = ["BRL","USD","EUR","GBP","CAD","AUD","JPY","ARS","CNY","CHF"];
+  const fromSel = document.getElementById('from');
+  const toSel = document.getElementById('to');
+  currencies.forEach(c=>{ fromSel.add(new Option(c,c)); toSel.add(new Option(c,c)); });
+  fromSel.value = "USD"; toSel.value = "BRL";
+  let rates = null;
+
+  async function loadRates(base){
+    document.getElementById('statusNote').textContent = currentLang==='es' ? "Obteniendo tasa actual…" : "Fetching current rate…";
+    try{
+      const res = await fetch(`https://open.er-api.com/v6/latest/${base}`);
+      const data = await res.json();
+      if(data && data.rates){
+        rates = data.rates;
+        document.getElementById('statusNote').textContent = (currentLang==='es' ? "Tasas actualizadas " : "Rates updated ") + (data.time_last_update_utc || "");
+        convert();
+      } else { throw new Error("bad response"); }
+    } catch(e){
+      document.getElementById('statusNote').textContent = currentLang==='es'
+        ? "Tasas en vivo no disponibles ahora."
+        : "Live rates unavailable right now.";
+    }
+  }
+  function convert(){
+    const amt = parseFloat(document.getElementById('amt').value) || 0;
+    const to = toSel.value;
+    if(!rates || !rates[to]){
+      document.getElementById('result').textContent = "—";
+      return;
+    }
+    const converted = amt * rates[to];
+    document.getElementById('result').textContent = converted.toLocaleString(undefined,{maximumFractionDigits:2}) + " " + to;
+    document.getElementById('rateNote').textContent = `1 ${fromSel.value} = ${rates[to].toLocaleString(undefined,{maximumFractionDigits:4})} ${to}`;
+  }
+  document.getElementById('amt').addEventListener('input', convert);
+  toSel.addEventListener('change', convert);
+  fromSel.addEventListener('change', ()=> loadRates(fromSel.value));
+  document.getElementById('swap').addEventListener('click', ()=>{
+    const f = fromSel.value, t = toSel.value;
+    fromSel.value = t; toSel.value = f;
+    loadRates(fromSel.value);
+  });
+  loadRates(fromSel.value);
+
+  const entryInput = document.getElementById('entryDate');
+  const allowedSel = document.getElementById('allowedDays');
+  const today = new Date();
+  entryInput.max = today.toISOString().split('T')[0];
+  function calcVisa(){
+    if(!entryInput.value) return;
+    const entry = new Date(entryInput.value + "T00:00:00");
+    const allowed = parseInt(allowedSel.value,10);
+    const msPerDay = 86400000;
+    const daysUsed = Math.floor((today - entry) / msPerDay);
+    const daysLeft = allowed - daysUsed;
+    const dueDate = new Date(entry.getTime() + allowed*msPerDay);
+    document.getElementById('visaResult').style.display = 'block';
+    const pct = Math.min(100, Math.max(0,(daysUsed/allowed)*100));
+    const fill = document.getElementById('gaugeFill');
+    fill.style.width = pct+'%';
+    fill.className = 'gauge-fill' + (daysLeft < 0 ? ' over' : daysLeft <= 15 ? ' warn' : '');
+    const headline = document.getElementById('visaHeadline');
+    const isEs = currentLang === 'es';
+    if(daysLeft < 0){
+      headline.textContent = isEs ? `Excediste por ${Math.abs(daysLeft)} día(s)` : `Overstayed by ${Math.abs(daysLeft)} day${Math.abs(daysLeft)===1?'':'s'}`;
+      headline.style.color = 'var(--red)';
+    } else {
+      headline.textContent = isEs ? `${daysLeft} día(s) restantes` : `${daysLeft} day${daysLeft===1?'':'s'} remaining`;
+      headline.style.color = 'var(--blue)';
+    }
+    document.getElementById('dayCount').textContent = isEs ? `${Math.max(daysUsed,0)} de ${allowed} días usados` : `${Math.max(daysUsed,0)} of ${allowed} days used`;
+    document.getElementById('dueDate').textContent = (isEs ? 'Salir/renovar antes de ' : 'Must leave/renew by ') + dueDate.toLocaleDateString();
+  }
+  entryInput.addEventListener('change', calcVisa);
+  allowedSel.addEventListener('change', calcVisa);
+
+  const tempF = document.getElementById('tempF');
+  const tempC = document.getElementById('tempC');
+  tempF.addEventListener('input', ()=>{ tempC.value = ((parseFloat(tempF.value)-32)*5/9).toFixed(1); });
+  tempC.addEventListener('input', ()=>{ tempF.value = (parseFloat(tempC.value)*9/5+32).toFixed(1); });
+
+  const miles = document.getElementById('miles');
+  const km = document.getElementById('km');
+  miles.addEventListener('input', ()=>{ km.value = (parseFloat(miles.value)*1.60934).toFixed(2); });
+  km.addEventListener('input', ()=>{ miles.value = (parseFloat(km.value)/1.60934).toFixed(2); });
+</script>
+
+</body>
+</html>
