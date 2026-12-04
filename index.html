@@ -109,6 +109,9 @@
   .num-table td.svc{font-weight:700;text-transform:uppercase;}
   .num-table td.num-val{color:var(--red);font-weight:700;text-align:right;}
 
+  .long-copy{font-size:.92rem;color:#454540;max-width:68ch;margin-bottom:28px;line-height:1.65;}
+  .faq-block h4{font-size:.92rem;text-transform:none;margin:18px 0 6px;color:var(--blue);}
+  .faq-block p{font-size:.88rem;color:#454540;margin:0 0 4px;}
   .measure-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;}
   @media (max-width:640px){.measure-grid{grid-template-columns:1fr;}}
   .measure-block h4{font-size:.85rem;text-transform:uppercase;margin-bottom:10px;color:var(--blue);}
@@ -181,6 +184,7 @@
         <section class="panel active" id="panel-conv">
           <h2 data-i18n="conv_h2">Currency converter</h2>
           <p class="desc" data-i18n="conv_desc">Live exchange rates for turning reais into your home currency, or the other way around.</p>
+          <p class="long-copy" data-i18n="conv_intro">The Brazilian real (BRL) floats freely against other currencies, so its value shifts daily based on trade, interest rates, and investor sentiment. For visitors and new residents, that means the amount you budgeted last month may buy noticeably more or less today. A few practical notes: Brazilian ATMs and card machines almost always show prices in reais only, foreign cards often carry a conversion fee on top of the bank's rate, and cash exchanged at airport kiosks usually gets a worse rate than a bank, a fintech app, or a currency exchange house (casa de câmbio) in a city center. Use the tool below to check the current rate before a big purchase, a rent payment, or a transfer home.</p>
           <div class="converter-row">
             <div class="field"><label data-i18n="conv_amount">Amount</label><input type="number" id="amt" value="100" min="0" step="any"></div>
             <div class="field"><label data-i18n="conv_from">From</label><select id="from"></select></div>
@@ -197,6 +201,7 @@
         <section class="panel" id="panel-visa">
           <h2 data-i18n="visa_h2">Visa day counter</h2>
           <p class="desc" data-i18n="visa_desc">Most nationalities can stay in Brazil visa-free for up to 90 days per entry, extendable once for another 90 — capped at 180 days in any 12-month period. Check your nationality's specific rule.</p>
+          <p class="long-copy" data-i18n="visa_intro">Brazil's entry rules depend on your passport. Citizens of most Mercosur and South American countries can often stay longer or under different terms, citizens of many European, North American, and Asian countries typically get 90 days visa-free (extendable once at the Polícia Federal), and a smaller group of nationalities need a visa arranged before arrival. The 90/180 rule works on a rolling basis: it's not just about one trip, but how many of the last 180 days you've spent inside the country. Overstaying — even by a few days — can mean a fine calculated per day over, and repeated overstays can affect future entries. If you're close to your limit, the extension (prorrogação) is requested through the Polícia Federal's website or app before the 90 days run out, not after.</p>
           <div class="visa-grid">
             <div class="field"><label data-i18n="visa_entry">Date you entered Brazil</label><input type="date" id="entryDate"></div>
             <div class="field"><label data-i18n="visa_allowed">Allowed stay (days)</label>
@@ -217,6 +222,7 @@
         <section class="panel" id="panel-guide">
           <h2 id="guide" data-i18n="guide_h2">Bureaucracy guide</h2>
           <p class="desc" data-i18n="guide_desc">The core documents most foreigners need, roughly in the order you'll need them.</p>
+          <p class="long-copy" data-i18n="guide_intro">Brazilian bureaucracy has a reputation, and it's partly earned: processes that feel simple elsewhere often require an extra stamp, a notarized translation, or a trip to an office that only opens certain mornings. The good news is that almost everything follows a predictable sequence once you understand it — most of it starts with the CPF, since that single number unlocks nearly every other service. Below is the order that tends to cause the fewest headaches, based on what each step actually requires from the one before it.</p>
           <ul class="checklist">
             <li><div class="stepnum">01</div><div>
               <h4 data-i18n="g1_h">CPF <span class="tag" data-i18n="g1_tag">first step</span></h4>
@@ -238,12 +244,31 @@
               <h4 data-i18n="g5_h">CNH or IDP <span class="tag" data-i18n="g5_tag">if driving</span></h4>
               <p data-i18n="g5_p">Tourists can often drive on a valid International Driving Permit alongside their home license for up to 180 days; residents eventually need a Brazilian CNH.</p>
             </div></li>
+            <li><div class="stepnum">06</div><div>
+              <h4 data-i18n="g6_h">Celular e número de telefone <span class="tag" data-i18n="g6_tag">connectivity</span></h4>
+              <p data-i18n="g6_p">A Brazilian SIM card (chip) usually requires a CPF to activate, even on prepaid plans. Major carriers include Vivo, Claro, and TIM; prepaid plans are sold at kiosks in most shopping malls and some pharmacies.</p>
+            </div></li>
+            <li><div class="stepnum">07</div><div>
+              <h4 data-i18n="g7_h">MEI <span class="tag" data-i18n="g7_tag">if freelancing</span></h4>
+              <p data-i18n="g7_p">Foreign residents with a valid RNM can register as a Microempreendedor Individual (MEI) to invoice clients legally and access simplified taxes — useful for freelancers and remote workers settling in Brazil long-term.</p>
+            </div></li>
           </ul>
+
+          <h2 style="margin-top:40px;font-size:1.1rem;" data-i18n="faq_h2">Frequently asked questions</h2>
+          <div class="faq-block">
+            <h4 data-i18n="faq1_q">How long does it take to get a CPF?</h4>
+            <p data-i18n="faq1_a">If you apply online through the Receita Federal website with a passport already registered, the CPF is often issued the same day. In-person applications at a Banco do Brasil or Correios branch can take a few business days to a couple of weeks depending on the location.</p>
+            <h4 data-i18n="faq2_q">Can I open a bank account without an RNM?</h4>
+            <p data-i18n="faq2_a">Some digital banks allow account opening with just a CPF and a passport, especially for foreigners on a tourist visa, though terms vary and can change. Traditional banks are more likely to require proof of permanent residency.</p>
+            <h4 data-i18n="faq3_q">Is the comprovante de residência required to be in my name?</h4>
+            <p data-i18n="faq3_a">Not always. If you're renting informally or staying with someone, a signed declaração de residência from the account holder, together with a copy of their ID and the utility bill, is commonly accepted.</p>
+          </div>
         </section>
 
         <section class="panel" id="panel-measure">
           <h2 data-i18n="meas_h2">Measurements &amp; sizes</h2>
           <p class="desc" data-i18n="meas_desc">Brazil uses the metric system and different clothing sizes — quick references below.</p>
+          <p class="long-copy" data-i18n="meas_intro">Brazil follows the metric system for virtually everything — temperature in Celsius, distances in kilometers, weight in kilograms, and fuel sold by the liter. Weather reports, road signs, and recipes all assume metric, so a quick mental conversion habit saves confusion fast. Clothing and shoe sizing is its own small puzzle: Brazilian numbering doesn't match US, UK, or EU systems directly, and sizing can vary somewhat between brands, so treat the table below as a starting point rather than an exact science, especially when shopping without trying items on first.</p>
           <div class="measure-grid">
             <div class="measure-block">
               <h4 data-i18n="meas_temp">Temperature</h4>
@@ -283,6 +308,7 @@
         <section class="panel" id="panel-emerg">
           <h2 data-i18n="emerg_h2">Emergency &amp; useful numbers</h2>
           <p class="desc" data-i18n="emerg_desc">Free to call from any phone, including without a Brazilian SIM in most cases.</p>
+          <p class="long-copy" data-i18n="emerg_intro">Brazil's emergency numbers are split by service rather than combined into a single line like 911 — knowing the right one saves time in an actual emergency. All of the numbers below are free to dial, work from landlines and mobile phones, and in most cases can be reached even without an active SIM card or credit, similar to how 112 works across the European Union. Operators generally speak Portuguese only, so if you don't speak the language, stating your location clearly and repeating key words (like "ambulância" or "polícia") helps responders act faster while help is dispatched.</p>
           <table class="num-table">
             <tr><td class="svc" data-i18n="e_police">Police</td><td class="num-val">190</td></tr>
             <tr><td class="svc" data-i18n="e_ambulance">Ambulance (SAMU)</td><td class="num-val">192</td></tr>
@@ -321,13 +347,16 @@
       stub_dest:"Destination", stub_class:"Class", stub_class_val:"Visitor / Resident",
       tab_conv:"Currency", tab_visa:"Visa days", tab_guide:"Bureaucracy", tab_measure:"Measurements", tab_emerg:"Emergency #s",
       conv_h2:"Currency converter", conv_desc:"Live exchange rates for turning reais into your home currency, or the other way around.",
+      conv_intro:"The Brazilian real (BRL) floats freely against other currencies, so its value shifts daily based on trade, interest rates, and investor sentiment. For visitors and new residents, that means the amount you budgeted last month may buy noticeably more or less today. A few practical notes: Brazilian ATMs and card machines almost always show prices in reais only, foreign cards often carry a conversion fee on top of the bank's rate, and cash exchanged at airport kiosks usually gets a worse rate than a bank, a fintech app, or a currency exchange house (casa de câmbio) in a city center. Use the tool below to check the current rate before a big purchase, a rent payment, or a transfer home.",
       conv_amount:"Amount", conv_from:"From", conv_to:"To", conv_fetching:"Fetching current rate…",
       visa_h2:"Visa day counter",
       visa_desc:"Most nationalities can stay in Brazil visa-free for up to 90 days per entry, extendable once for another 90 — capped at 180 days in any 12-month period. Check your nationality's specific rule.",
+      visa_intro:"Brazil's entry rules depend on your passport. Citizens of most Mercosur and South American countries can often stay longer or under different terms, citizens of many European, North American, and Asian countries typically get 90 days visa-free (extendable once at the Polícia Federal), and a smaller group of nationalities need a visa arranged before arrival. The 90/180 rule works on a rolling basis: it's not just about one trip, but how many of the last 180 days you've spent inside the country. Overstaying — even by a few days — can mean a fine calculated per day over, and repeated overstays can affect future entries. If you're close to your limit, the extension (prorrogação) is requested through the Polícia Federal's website or app before the 90 days run out, not after.",
       visa_entry:"Date you entered Brazil", visa_allowed:"Allowed stay (days)",
       visa_opt90:"90 days (standard)", visa_opt180:"180 days (with extension)",
       visa_disclaimer:"This is a general guideline, not legal advice. Overstaying can result in fines or entry bans — confirm your situation with the Polícia Federal or a licensed immigration lawyer.",
       guide_h2:"Bureaucracy guide", guide_desc:"The core documents most foreigners need, roughly in the order you'll need them.",
+      guide_intro:"Brazilian bureaucracy has a reputation, and it's partly earned: processes that feel simple elsewhere often require an extra stamp, a notarized translation, or a trip to an office that only opens certain mornings. The good news is that almost everything follows a predictable sequence once you understand it — most of it starts with the CPF, since that single number unlocks nearly every other service. Below is the order that tends to cause the fewest headaches, based on what each step actually requires from the one before it.",
       g1_h:"CPF", g1_tag:"first step",
       g1_p:"Your taxpayer ID. Required for almost everything: opening a bank account, signing a lease, buying a SIM card, getting paid. Apply free online via Receita Federal or at any Banco do Brasil / Correios branch with your passport.",
       g2_h:"RNM (Registro Nacional Migratório)", g2_tag:"long-term stays",
@@ -338,10 +367,23 @@
       g4_p:"A local bank account, usually requiring a CPF, proof of address and, depending on the bank, an RNM. Digital banks like Nubank and Inter are commonly more foreigner-friendly than traditional banks.",
       g5_h:"CNH or IDP", g5_tag:"if driving",
       g5_p:"Tourists can often drive on a valid International Driving Permit alongside their home license for up to 180 days; residents eventually need a Brazilian CNH.",
+      g6_h:"SIM card & phone number", g6_tag:"connectivity",
+      g6_p:"A Brazilian SIM card (chip) usually requires a CPF to activate, even on prepaid plans. Major carriers include Vivo, Claro, and TIM; prepaid plans are sold at kiosks in most shopping malls and some pharmacies.",
+      g7_h:"MEI", g7_tag:"if freelancing",
+      g7_p:"Foreign residents with a valid RNM can register as a Microempreendedor Individual (MEI) to invoice clients legally and access simplified taxes — useful for freelancers and remote workers settling in Brazil long-term.",
+      faq_h2:"Frequently asked questions",
+      faq1_q:"How long does it take to get a CPF?",
+      faq1_a:"If you apply online through the Receita Federal website with a passport already registered, the CPF is often issued the same day. In-person applications at a Banco do Brasil or Correios branch can take a few business days to a couple of weeks depending on the location.",
+      faq2_q:"Can I open a bank account without an RNM?",
+      faq2_a:"Some digital banks allow account opening with just a CPF and a passport, especially for foreigners on a tourist visa, though terms vary and can change. Traditional banks are more likely to require proof of permanent residency.",
+      faq3_q:"Is the comprovante de residência required to be in my name?",
+      faq3_a:"Not always. If you're renting informally or staying with someone, a signed declaração de residência from the account holder, together with a copy of their ID and the utility bill, is commonly accepted.",
       meas_h2:"Measurements & sizes", meas_desc:"Brazil uses the metric system and different clothing sizes — quick references below.",
+      meas_intro:"Brazil follows the metric system for virtually everything — temperature in Celsius, distances in kilometers, weight in kilograms, and fuel sold by the liter. Weather reports, road signs, and recipes all assume metric, so a quick mental conversion habit saves confusion fast. Clothing and shoe sizing is its own small puzzle: Brazilian numbering doesn't match US, UK, or EU systems directly, and sizing can vary somewhat between brands, so treat the table below as a starting point rather than an exact science, especially when shopping without trying items on first.",
       meas_temp:"Temperature", meas_f:"°F", meas_c:"°C", meas_dist:"Distance", meas_mi:"Miles", meas_km:"Km",
       meas_clothes:"Clothing sizes (approx.)", meas_shoes:"Shoe sizes (approx.)", meas_us:"US", meas_br:"Brazil", meas_eu:"EU",
       emerg_h2:"Emergency & useful numbers", emerg_desc:"Free to call from any phone, including without a Brazilian SIM in most cases.",
+      emerg_intro:"Brazil's emergency numbers are split by service rather than combined into a single line like 911 — knowing the right one saves time in an actual emergency. All of the numbers below are free to dial, work from landlines and mobile phones, and in most cases can be reached even without an active SIM card or credit, similar to how 112 works across the European Union. Operators generally speak Portuguese only, so if you don't speak the language, stating your location clearly and repeating key words (like \"ambulância\" or \"polícia\") helps responders act faster while help is dispatched.",
       e_police:"Police", e_ambulance:"Ambulance (SAMU)", e_fire:"Fire department",
       e_touristpolice:"Tourist police (Rio)", e_federalpolice:"Federal Police (immigration)", e_civildefense:"Civil defense",
       footer_left:"Brasil Toolkit — informational only, not legal or financial advice.",
@@ -356,13 +398,16 @@
       stub_dest:"Destino", stub_class:"Clase", stub_class_val:"Visitante / Residente",
       tab_conv:"Moneda", tab_visa:"Días de visa", tab_guide:"Trámites", tab_measure:"Medidas", tab_emerg:"Emergencias",
       conv_h2:"Conversor de moneda", conv_desc:"Tasas de cambio en vivo para convertir reales a tu moneda local, o viceversa.",
+      conv_intro:"El real brasileño (BRL) flota libremente frente a otras monedas, por lo que su valor cambia a diario según el comercio, las tasas de interés y el ánimo de los inversores. Para visitantes y nuevos residentes, esto significa que el monto que presupuestaste el mes pasado puede rendir notablemente más o menos hoy. Algunas notas prácticas: los cajeros y terminales de pago en Brasil casi siempre muestran precios solo en reales, las tarjetas extranjeras suelen cobrar una comisión de conversión además de la tasa del banco, y el efectivo cambiado en kioscos de aeropuerto suele tener peor tasa que un banco, una app fintech o una casa de cambio en el centro de la ciudad. Usa la herramienta de abajo para revisar la tasa actual antes de una compra grande, un pago de alquiler o una transferencia a tu país.",
       conv_amount:"Monto", conv_from:"De", conv_to:"A", conv_fetching:"Obteniendo tasa actual…",
       visa_h2:"Contador de días de visa",
       visa_desc:"La mayoría de nacionalidades pueden permanecer en Brasil sin visa hasta 90 días por entrada, prorrogable una vez por otros 90 — con un tope de 180 días en cualquier período de 12 meses. Verifica la regla específica de tu nacionalidad.",
+      visa_intro:"Las reglas de entrada a Brasil dependen de tu pasaporte. Los ciudadanos de la mayoría de países del Mercosur y Sudamérica a menudo pueden quedarse más tiempo o bajo condiciones distintas, los ciudadanos de muchos países europeos, norteamericanos y asiáticos suelen obtener 90 días sin visa (prorrogables una vez en la Policía Federal), y un grupo menor de nacionalidades necesita una visa gestionada antes de llegar. La regla de 90/180 funciona de forma continua: no se trata solo de un viaje, sino de cuántos de los últimos 180 días pasaste dentro del país. Exceder la estancia — incluso por unos días — puede significar una multa calculada por día de exceso, y excesos repetidos pueden afectar futuras entradas. Si estás cerca de tu límite, la prórroga se solicita a través del sitio web o app de la Policía Federal antes de que se cumplan los 90 días, no después.",
       visa_entry:"Fecha de entrada a Brasil", visa_allowed:"Estancia permitida (días)",
       visa_opt90:"90 días (estándar)", visa_opt180:"180 días (con prórroga)",
       visa_disclaimer:"Esto es una guía general, no asesoría legal. Exceder la estancia puede resultar en multas o prohibiciones de entrada — confirma tu situación con la Policía Federal o un abogado de inmigración.",
       guide_h2:"Guía de trámites", guide_desc:"Los documentos principales que la mayoría de extranjeros necesita, en el orden aproximado en que los necesitarás.",
+      guide_intro:"La burocracia brasileña tiene fama, y en parte es merecida: procesos que en otros lugares parecen simples aquí suelen requerir un sello extra, una traducción jurada o un viaje a una oficina que solo abre ciertas mañanas. La buena noticia es que casi todo sigue una secuencia predecible una vez que la entiendes — casi todo comienza con el CPF, ya que ese único número desbloquea casi todos los demás servicios. Abajo está el orden que suele causar menos dolores de cabeza, basado en lo que cada paso realmente requiere del anterior.",
       g1_h:"CPF", g1_tag:"primer paso",
       g1_p:"Tu identificación fiscal. Se requiere para casi todo: abrir una cuenta bancaria, firmar un contrato de alquiler, comprar un chip, cobrar. Solicítalo gratis en línea vía Receita Federal o en cualquier sucursal de Banco do Brasil / Correios con tu pasaporte.",
       g2_h:"RNM (Registro Nacional Migratorio)", g2_tag:"estancias largas",
@@ -373,10 +418,23 @@
       g4_p:"Una cuenta bancaria local, que suele requerir CPF, comprobante de domicilio y, según el banco, el RNM. Bancos digitales como Nubank e Inter suelen ser más accesibles para extranjeros que los bancos tradicionales.",
       g5_h:"CNH o IDP", g5_tag:"si vas a conducir",
       g5_p:"Los turistas suelen poder conducir con un Permiso Internacional de Conducir válido junto a su licencia de origen hasta por 180 días; los residentes eventualmente necesitan una CNH brasileña.",
+      g6_h:"Chip y número de teléfono", g6_tag:"conectividad",
+      g6_p:"Un chip brasileño normalmente requiere un CPF para activarse, incluso en planes prepago. Las operadoras principales son Vivo, Claro y TIM; los planes prepago se venden en kioscos de la mayoría de los centros comerciales y en algunas farmacias.",
+      g7_h:"MEI", g7_tag:"si eres freelancer",
+      g7_p:"Los residentes extranjeros con un RNM válido pueden registrarse como Microempreendedor Individual (MEI) para facturar legalmente a clientes y acceder a impuestos simplificados — útil para freelancers y trabajadores remotos que se establecen en Brasil a largo plazo.",
+      faq_h2:"Preguntas frecuentes",
+      faq1_q:"¿Cuánto tarda en salir el CPF?",
+      faq1_a:"Si lo solicitas en línea a través del sitio de la Receita Federal con un pasaporte ya registrado, el CPF suele emitirse el mismo día. Las solicitudes presenciales en una sucursal de Banco do Brasil o Correios pueden tardar de unos días hábiles a un par de semanas según la ubicación.",
+      faq2_q:"¿Puedo abrir una cuenta bancaria sin RNM?",
+      faq2_a:"Algunos bancos digitales permiten abrir cuenta solo con CPF y pasaporte, especialmente para extranjeros con visa de turista, aunque las condiciones varían y pueden cambiar. Los bancos tradicionales suelen exigir comprobante de residencia permanente.",
+      faq3_q:"¿El comprobante de domicilio debe estar a mi nombre?",
+      faq3_a:"No siempre. Si alquilas de forma informal o te hospedas con alguien, una declaración de residencia firmada por el titular, junto con una copia de su identificación y la factura de servicios, suele ser aceptada.",
       meas_h2:"Medidas y tallas", meas_desc:"Brasil usa el sistema métrico y tallas de ropa diferentes — referencias rápidas abajo.",
+      meas_intro:"Brasil usa el sistema métrico para prácticamente todo — temperatura en Celsius, distancias en kilómetros, peso en kilogramos y combustible vendido por litro. Los pronósticos del clima, las señales de tránsito y las recetas asumen el sistema métrico, así que un hábito rápido de conversión mental evita confusiones. Las tallas de ropa y calzado son un pequeño rompecabezas aparte: la numeración brasileña no coincide directamente con los sistemas de EE.UU., Reino Unido o la UE, y puede variar algo entre marcas, así que trata la tabla de abajo como un punto de partida, no una ciencia exacta, especialmente al comprar sin probarte las prendas.",
       meas_temp:"Temperatura", meas_f:"°F", meas_c:"°C", meas_dist:"Distancia", meas_mi:"Millas", meas_km:"Km",
       meas_clothes:"Tallas de ropa (aprox.)", meas_shoes:"Tallas de zapatos (aprox.)", meas_us:"EE.UU.", meas_br:"Brasil", meas_eu:"UE",
       emerg_h2:"Números de emergencia y útiles", emerg_desc:"Llamada gratuita desde cualquier teléfono, incluso sin chip brasileño en la mayoría de los casos.",
+      emerg_intro:"Los números de emergencia de Brasil están divididos por servicio en lugar de combinarse en una sola línea como el 911 — saber cuál usar ahorra tiempo en una emergencia real. Todos los números de abajo son gratuitos, funcionan desde líneas fijas y móviles, y en la mayoría de los casos se puede llamar incluso sin un chip activo o saldo, de forma similar al 112 en la Unión Europea. Los operadores generalmente hablan solo portugués, así que si no hablas el idioma, decir tu ubicación con claridad y repetir palabras clave (como \"ambulância\" o \"polícia\") ayuda a que la respuesta llegue más rápido.",
       e_police:"Policía", e_ambulance:"Ambulancia (SAMU)", e_fire:"Bomberos",
       e_touristpolice:"Policía turística (Río)", e_federalpolice:"Policía Federal (inmigración)", e_civildefense:"Defensa civil",
       footer_left:"Brasil Toolkit — solo información, no es asesoría legal ni financiera.",
