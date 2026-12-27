@@ -41,10 +41,6 @@
   .lang-toggle button{background:var(--paper);border:none;padding:6px 12px;cursor:pointer;color:var(--ink);}
   .lang-toggle button.active{background:var(--ink);color:var(--paper);}
 
-  .ad-slot{border:1px dashed var(--line);background:repeating-linear-gradient(45deg, var(--paper-alt), var(--paper-alt) 10px, var(--paper) 10px, var(--paper) 20px);color:#9a8f74;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;text-align:center;}
-  .ad-top{margin:18px 0;min-height:90px;}
-  .ad-inline{margin:48px 0;min-height:120px;}
-  .ad-side{min-height:250px;}
 
   .hero{padding:56px 0 0;}
   .ticket{position:relative;border:2px solid var(--ink);background:#fff;display:grid;grid-template-columns:1fr 220px;margin-top:20px;}
@@ -122,6 +118,24 @@
   .content-with-sidebar{display:grid;grid-template-columns:1fr 300px;gap:40px;margin-top:8px;}
   @media (max-width:900px){ .content-with-sidebar{grid-template-columns:1fr;} .sidebar{order:2;} }
 
+  .side-box{border:2px solid var(--ink);background:var(--paper-alt);padding:22px;}
+  .side-box h3{font-size:.95rem;text-transform:uppercase;margin-bottom:12px;color:var(--blue);}
+  .side-box ul{list-style:none;padding:0;margin:0 0 22px;}
+  .side-box li{font-size:.86rem;color:#454540;line-height:1.55;padding:10px 0;border-bottom:1px solid var(--line);}
+  .side-box li:last-child{border-bottom:none;}
+  .side-box ul.side-guides li{padding:7px 0;}
+  .side-box a{color:var(--blue);font-weight:700;text-decoration:none;}
+  .side-box a:hover{text-decoration:underline;}
+  .guides-section{margin:48px 0 8px;}
+  .guides-section h2{font-size:1.4rem;margin-bottom:6px;text-transform:uppercase;}
+  .guides-section .desc{color:#5a5245;font-size:.9rem;margin-bottom:22px;max-width:60ch;}
+  .guide-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  @media (max-width:760px){.guide-cards{grid-template-columns:1fr;}}
+  .guide-card{display:block;border:2px solid var(--ink);background:#fff;padding:20px;text-decoration:none;color:var(--ink);}
+  .guide-card:hover{background:var(--paper-alt);}
+  .guide-card h3{font-size:.98rem;text-transform:uppercase;color:var(--blue);margin-bottom:8px;line-height:1.3;}
+  .guide-card p{font-size:.86rem;color:#5a5245;margin:0;line-height:1.55;}
+
   footer{border-top:2px solid var(--ink);margin-top:70px;padding:28px 0 60px;font-size:.76rem;color:#6b6353;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-family:'Courier New',monospace;}
 </style>
 </head>
@@ -148,8 +162,6 @@
 
 <main>
   <div class="wrap">
-    <div class="ad-slot ad-top" data-i18n="ad_label">Advertisement — 728×90</div>
-
     <section class="hero">
       <span class="eyebrow" data-i18n="eyebrow">For foreigners in Brazil</span>
       <div class="ticket">
@@ -196,6 +208,17 @@
             <div class="rate-note" id="rateNote" data-i18n="conv_fetching">Fetching current rate…</div>
           </div>
           <div class="status-note" id="statusNote"></div>
+          <p class="long-copy" data-i18n="conv_extra">Day to day, Brazil runs on Pix, the central bank's instant payment system: bills, rent, market stalls and even beach vendors accept it, and transfers settle in seconds at any hour. The catch for newcomers is that Pix requires a Brazilian bank account, so until you open one you will mostly use cards and cash. When paying by foreign card, always choose to be charged in reais if the machine offers your home currency — that convenience conversion is usually priced well above the market rate. Keep some small cash on hand for places that are cash-only, and remember that large amounts of cash brought into the country must be declared at customs.</p>
+          <p class="long-copy" data-i18n="guide_extra">Two things catch almost every newcomer by surprise. First, foreign documents — birth certificates, diplomas, marriage certificates — usually need an apostille under the Hague Convention and then a sworn translation (tradução juramentada) done by a translator registered in Brazil before most agencies will accept them. Second, many signatures need to be recognized at a cartório, a notary office; it is a quick, inexpensive step once you know it exists, but skipping it is one of the most common reasons a process stalls. Planning for these two steps early, ideally before you leave your home country, saves weeks later.</p>
+          <h2 style="margin-top:40px;font-size:1.1rem;" data-i18n="faq_h2">Frequently asked questions</h2>
+          <div class="faq-block">
+            <h4 data-i18n="conv_q1">What is the IOF tax I see on my card statement?</h4>
+            <p data-i18n="conv_a1">IOF is a federal tax on financial transactions. Purchases made in Brazil with a foreign-issued card, and many international transfers, are charged IOF on top of the converted amount, so the total can be a few percent higher than the exchange rate alone suggests. The rate depends on the type of transaction and has changed over the years, so check your bank's current terms rather than relying on an old figure.</p>
+            <h4 data-i18n="conv_q2">How much cash can I bring into Brazil?</h4>
+            <p data-i18n="conv_a2">You may carry cash, but amounts above the equivalent of US$10,000 must be declared to customs on arrival and on departure. Declaring is a formality, not a tax, but failing to declare can lead to the money being seized and a fine. Rules and thresholds can change, so confirm the current limit before you travel with large sums.</p>
+            <h4 data-i18n="conv_q3">Where do I get the best exchange rate?</h4>
+            <p data-i18n="conv_a3">Generally, withdrawing reais from a bank ATM with a low-fee foreign card, or using a multi-currency fintech account, beats exchanging cash at the airport. City-center exchange houses (casas de câmbio) are a reasonable middle option for cash. Compare the final amount you receive, including fees, rather than the headline rate.</p>
+          </div>
         </section>
 
         <section class="panel" id="panel-visa">
@@ -215,6 +238,16 @@
             <div class="visa-headline" id="visaHeadline"></div>
             <div class="gauge"><div class="gauge-fill" id="gaugeFill" style="width:0%"></div></div>
             <div class="visa-numbers"><span id="dayCount"></span><span id="dueDate"></span></div>
+          </div>
+          <p class="long-copy" data-i18n="visa_extra">A practical way to think about the 90/180 rule is to count backwards: on any given day, look at the previous 180 days and count how many of them you spent in Brazil. If that count is already at the cap for your nationality, you generally need time outside the country before a new stay is possible. Extensions are not automatic and are not guaranteed for every nationality, so the safest approach is to request the prorrogação well before day 90, keep your entry stamp and documents organized, and never let a border run to a neighboring country be your only plan — re-entry is always at the discretion of the officer who stamps your passport.</p>
+          <h2 style="margin-top:40px;font-size:1.1rem;" data-i18n="faq_h2">Frequently asked questions</h2>
+          <div class="faq-block">
+            <h4 data-i18n="visa_q1">How do I request the 90-day extension?</h4>
+            <p data-i18n="visa_a1">The extension (prorrogação de prazo de estada) is requested through the Polícia Federal, usually starting with an online form and fee payment (a GRU payment slip), followed by an in-person appointment with your passport and proof of how you support yourself, such as bank statements or a return ticket. Start the process a few weeks before your 90 days expire; waiting until the last days risks running out of time. Exact steps and fees vary, so follow the current instructions on the Polícia Federal website.</p>
+            <h4 data-i18n="visa_q2">What happens if I overstay?</h4>
+            <p data-i18n="visa_a2">Overstaying usually results in a fine charged per day beyond your allowed stay, up to a legal cap, payable when you leave or when you next deal with the Polícia Federal. Unpaid fines and repeated overstays can complicate future entries and residence applications. If you realize you have overstayed, it is generally better to regularize your situation with the Polícia Federal than to simply show up at the airport hoping nobody notices. Fine amounts are set by law and can change, so treat any specific figure you read online with caution.</p>
+            <h4 data-i18n="visa_q3">I want to stay longer than 180 days. What are my options?</h4>
+            <p data-i18n="visa_a3">Longer stays normally require a residence authorization rather than tourist extensions. Common routes include Mercosur residence for citizens of member and associated countries, a digital nomad residence for remote workers with foreign income, work or study visas, and family reunification. Each has its own requirements and processing path, usually involving the Ministry of Justice and the Polícia Federal. Because eligibility depends heavily on nationality and circumstances, get advice for your specific case before your tourist stay runs out.</p>
           </div>
           <p class="visa-note" data-i18n="visa_disclaimer">This is a general guideline, not legal advice. Overstaying can result in fines or entry bans — confirm your situation with the Polícia Federal or a licensed immigration lawyer.</p>
         </section>
@@ -262,6 +295,12 @@
             <p data-i18n="faq2_a">Some digital banks allow account opening with just a CPF and a passport, especially for foreigners on a tourist visa, though terms vary and can change. Traditional banks are more likely to require proof of permanent residency.</p>
             <h4 data-i18n="faq3_q">Is the comprovante de residência required to be in my name?</h4>
             <p data-i18n="faq3_a">Not always. If you're renting informally or staying with someone, a signed declaração de residência from the account holder, together with a copy of their ID and the utility bill, is commonly accepted.</p>
+            <h4 data-i18n="gfaq1_q">What is a sworn translation, and when do I need one?</h4>
+            <p data-i18n="gfaq1_a">A tradução juramentada is an official translation produced by a public translator registered with a state Board of Trade (Junta Comercial). Brazilian agencies generally require it for foreign documents such as birth or marriage certificates, diplomas and police records. A regular translation, however accurate, is usually not accepted for official purposes. Prices follow state tables and are charged per page, so budget for it when preparing residence paperwork.</p>
+            <h4 data-i18n="gfaq2_q">What does a cartório actually do?</h4>
+            <p data-i18n="gfaq2_a">A cartório is a notary and registry office. For foreigners, its most common roles are recognizing signatures (reconhecimento de firma), certifying copies of documents (autenticação), and registering declarations. Opening a signature card (abrir firma) at a cartório near your home makes later paperwork much faster, because the office can then verify your signature on the spot.</p>
+            <h4 data-i18n="gfaq3_q">Can foreigners use the public health system (SUS)?</h4>
+            <p data-i18n="gfaq3_a">Yes. Brazil's public health system, SUS, provides care regardless of nationality, and emergency care is free for everyone, including tourists. Residents can also register for a SUS card (Cartão Nacional de Saúde) at a local health post with ID and proof of address, which makes routine appointments and vaccinations easier. Many residents still buy private health insurance for faster access to specialists, but SUS is the safety net underneath everything.</p>
           </div>
         </section>
 
@@ -303,6 +342,16 @@
               </table>
             </div>
           </div>
+          <p class="long-copy" data-i18n="meas_extra">A few everyday formats differ from what many visitors expect. Dates are written day/month/year, so 03/04 means 3 April, not March 4. Numbers use a comma as the decimal separator and a dot for thousands: a price written R$ 1.234,56 is one thousand two hundred thirty-four reais and fifty-six centavos. Body weight and groceries are in kilograms and grams, liquids in liters and milliliters, and apartment sizes are advertised in square meters. Floors also trip people up: the térreo is the ground floor, and the primeiro andar is one flight up — the equivalent of the second floor in US counting.</p>
+          <h2 style="margin-top:40px;font-size:1.1rem;" data-i18n="faq_h2">Frequently asked questions</h2>
+          <div class="faq-block">
+            <h4 data-i18n="meas_q1">How do I convert kilograms and pounds quickly?</h4>
+            <p data-i18n="meas_a1">One kilogram is about 2.2 pounds, so multiply kilos by 2.2 for a rough pound figure, or divide pounds by 2.2 to get kilos. A 70 kg person weighs about 154 lb, and a 500 g package is just over a pound. For cooking, Brazilian recipes measure ingredients by weight or by cups (xícaras) of 240 ml, which is close to a US cup.</p>
+            <h4 data-i18n="meas_q2">What about liters and gallons?</h4>
+            <p data-i18n="meas_a2">Fuel, milk and soft drinks are sold by the liter. One liter is about 0.26 US gallons, so a 40-liter tank holds roughly 10.5 gallons. At the pump, prices are per liter, which makes Brazilian fuel look cheaper than it is to eyes used to gallon pricing — multiply by about 3.8 to compare with a US gallon price.</p>
+            <h4 data-i18n="meas_q3">How are shoe sizes different for women and men?</h4>
+            <p data-i18n="meas_a3">Brazilian shoe numbering is the same scale for everyone, but the conversion differs: a US women's 8 is roughly a Brazilian 37–38, while a US men's 8 is about a 39–40. Because brands vary, use the table as a starting point and try shoes on when you can, especially running shoes, where a half-size matters.</p>
+          </div>
         </section>
 
         <section class="panel" id="panel-emerg">
@@ -316,14 +365,49 @@
             <tr><td class="svc" data-i18n="e_touristpolice">Tourist police (Rio)</td><td class="num-val">3399-7170</td></tr>
             <tr><td class="svc" data-i18n="e_federalpolice">Federal Police (immigration)</td><td class="num-val">194</td></tr>
             <tr><td class="svc" data-i18n="e_civildefense">Civil defense</td><td class="num-val">199</td></tr>
+            <tr><td class="svc" data-i18n="e_women">Women's helpline (violence against women)</td><td class="num-val">180</td></tr>
+            <tr><td class="svc" data-i18n="e_humanrights">Human rights hotline</td><td class="num-val">100</td></tr>
           </table>
+          <p class="long-copy" data-i18n="emerg_extra">Two more numbers are worth saving before you need them. Dial 180 for the women's helpline (Central de Atendimento à Mulher), a free, confidential service for reporting violence against women and getting guidance, available around the clock. Dial 100 for the human rights hotline (Disque Direitos Humanos), which receives reports of human rights violations, including against children, elderly people and other vulnerable groups. Both services operate in Portuguese and can connect callers with local support networks. If someone is in immediate physical danger, always call 190 first and use these lines afterwards for reporting and support.</p>
+          <h2 style="margin-top:40px;font-size:1.1rem;" data-i18n="faq_h2">Frequently asked questions</h2>
+          <div class="faq-block">
+            <h4 data-i18n="emerg_q1">What should I say when I call?</h4>
+            <p data-i18n="emerg_a1">Start with your location — city, neighborhood, street and a nearby landmark — then what happened, in short sentences. Useful phrases: Preciso de ajuda (I need help), É uma emergência (it is an emergency), Estou na rua... (I am on ... street), and Não falo português (I don't speak Portuguese). Stay on the line if you can; operators may keep you talking while help is dispatched, and your call can help locate you.</p>
+            <h4 data-i18n="emerg_q2">Do these numbers work from a foreign phone?</h4>
+            <p data-i18n="emerg_a2">Yes, as long as your phone connects to a Brazilian network, whether through roaming or a local SIM. Emergency numbers are free and do not require credit. If you have no signal from your carrier, try anyway — phones can often place emergency calls through any available network. Saving the numbers in your contacts before you travel avoids having to search for them under stress.</p>
+            <h4 data-i18n="emerg_q3">What if it is not an emergency?</h4>
+            <p data-i18n="emerg_a3">For non-urgent police reports, such as a stolen phone with no immediate danger, you can file a police report (boletim de ocorrência) online through your state police website in many states, or at a local police station (delegacia). For immigration questions, the Polícia Federal website and its 194 line are the right channel. Keeping emergency lines free for real emergencies helps everyone.</p>
+          </div>
         </section>
 
-        <div class="ad-slot ad-inline" data-i18n="ad_label">Advertisement — 728×90</div>
+        <section class="guides-section" id="guides">
+          <h2 data-i18n="guides_h2">Guides</h2>
+          <p class="desc" data-i18n="guides_desc">Longer step-by-step walkthroughs for the three things newcomers ask about most.</p>
+          <div class="guide-cards">
+            <a class="guide-card" href="guide-cpf.html"><h3 data-i18n="side_g1">How to get a CPF as a foreigner</h3><p data-i18n="guide1_d">What a CPF is, who needs one, the documents to prepare, and how to apply online or in person.</p></a>
+            <a class="guide-card" href="guide-visa-extension.html"><h3 data-i18n="side_g2">Extending your tourist stay</h3><p data-i18n="guide2_d">The 90/180-day rule explained, how the Polícia Federal extension works, and what overstaying costs.</p></a>
+            <a class="guide-card" href="guide-first-week.html"><h3 data-i18n="side_g3">Your first week in Brazil: a checklist</h3><p data-i18n="guide3_d">Money, SIM cards, transport apps, safety, health care and the Portuguese phrases that matter most.</p></a>
+          </div>
+        </section>
       </div>
 
       <aside class="sidebar">
-        <div class="ad-slot ad-side" data-i18n="ad_side_label">Advertisement<br>300×250</div>
+        <div class="side-box">
+          <h3 data-i18n="side_title">Good to know</h3>
+          <ul>
+            <li data-i18n="side_fact1"><strong>Pix is everywhere.</strong> Brazil's instant payment system is accepted from supermarkets to street vendors. You need a Brazilian bank account to use it, so visitors usually rely on cards and cash at first.</li>
+            <li data-i18n="side_fact2"><strong>A little Portuguese goes far.</strong> Obrigado/obrigada (thank you), por favor (please), com licença (excuse me) and a conta, por favor (the check, please) cover most daily situations.</li>
+            <li data-i18n="side_fact3"><strong>Four time zones.</strong> Most of the country, including São Paulo, Rio de Janeiro and Brasília, uses Brasília time (UTC−3) and no longer observes daylight saving time.</li>
+            <li data-i18n="side_fact4"><strong>Check the voltage.</strong> Outlets are type N and voltage is 127V in some cities and 220V in others — always check before plugging in anything that is not dual-voltage.</li>
+            <li data-i18n="side_fact5"><strong>Tipping is modest.</strong> Restaurants usually add a 10% service charge to the bill; paying it is customary, and extra tipping beyond that is optional.</li>
+          </ul>
+          <h3 data-i18n="side_guides_title">Start with a guide</h3>
+          <ul class="side-guides">
+            <li><a href="guide-cpf.html" data-i18n="side_g1">How to get a CPF as a foreigner</a></li>
+            <li><a href="guide-visa-extension.html" data-i18n="side_g2">Extending your tourist stay</a></li>
+            <li><a href="guide-first-week.html" data-i18n="side_g3">Your first week in Brazil: a checklist</a></li>
+          </ul>
+        </div>
       </aside>
     </div>
   </div>
@@ -340,7 +424,6 @@
   const TRANSLATIONS = {
     en: {
       nav_tools:"Tools", nav_guide:"Guide",
-      ad_label:"Advertisement — 728×90", ad_side_label:"Advertisement<br>300×250",
       eyebrow:"For foreigners in Brazil",
       hero_h1:"The paperwork, sorted.",
       hero_sub:"Five tools built for anyone living in, visiting, or moving to Brazil: currency, visa days, bureaucracy, measurements, and emergency numbers — all in one place.",
@@ -386,12 +469,63 @@
       emerg_intro:"Brazil's emergency numbers are split by service rather than combined into a single line like 911 — knowing the right one saves time in an actual emergency. All of the numbers below are free to dial, work from landlines and mobile phones, and in most cases can be reached even without an active SIM card or credit, similar to how 112 works across the European Union. Operators generally speak Portuguese only, so if you don't speak the language, stating your location clearly and repeating key words (like \"ambulância\" or \"polícia\") helps responders act faster while help is dispatched.",
       e_police:"Police", e_ambulance:"Ambulance (SAMU)", e_fire:"Fire department",
       e_touristpolice:"Tourist police (Rio)", e_federalpolice:"Federal Police (immigration)", e_civildefense:"Civil defense",
+      side_title:"Good to know",
+      side_fact1:"<strong>Pix is everywhere.</strong> Brazil's instant payment system is accepted from supermarkets to street vendors. You need a Brazilian bank account to use it, so visitors usually rely on cards and cash at first.",
+      side_fact2:"<strong>A little Portuguese goes far.</strong> Obrigado/obrigada (thank you), por favor (please), com licença (excuse me) and a conta, por favor (the check, please) cover most daily situations.",
+      side_fact3:"<strong>Four time zones.</strong> Most of the country, including São Paulo, Rio de Janeiro and Brasília, uses Brasília time (UTC−3) and no longer observes daylight saving time.",
+      side_fact4:"<strong>Check the voltage.</strong> Outlets are type N and voltage is 127V in some cities and 220V in others — always check before plugging in anything that is not dual-voltage.",
+      side_fact5:"<strong>Tipping is modest.</strong> Restaurants usually add a 10% service charge to the bill; paying it is customary, and extra tipping beyond that is optional.",
+      side_guides_title:"Start with a guide",
+      side_g1:"How to get a CPF as a foreigner",
+      side_g2:"Extending your tourist stay",
+      side_g3:"Your first week in Brazil: a checklist",
+      guides_h2:"Guides",
+      guides_desc:"Longer step-by-step walkthroughs for the three things newcomers ask about most.",
+      guide1_d:"What a CPF is, who needs one, the documents to prepare, and how to apply online or in person.",
+      guide2_d:"The 90/180-day rule explained, how the Polícia Federal extension works, and what overstaying costs.",
+      guide3_d:"Money, SIM cards, transport apps, safety, health care and the Portuguese phrases that matter most.",
+      conv_extra:"Day to day, Brazil runs on Pix, the central bank's instant payment system: bills, rent, market stalls and even beach vendors accept it, and transfers settle in seconds at any hour. The catch for newcomers is that Pix requires a Brazilian bank account, so until you open one you will mostly use cards and cash. When paying by foreign card, always choose to be charged in reais if the machine offers your home currency — that convenience conversion is usually priced well above the market rate. Keep some small cash on hand for places that are cash-only, and remember that large amounts of cash brought into the country must be declared at customs.",
+      conv_q1:"What is the IOF tax I see on my card statement?",
+      conv_a1:"IOF is a federal tax on financial transactions. Purchases made in Brazil with a foreign-issued card, and many international transfers, are charged IOF on top of the converted amount, so the total can be a few percent higher than the exchange rate alone suggests. The rate depends on the type of transaction and has changed over the years, so check your bank's current terms rather than relying on an old figure.",
+      conv_q2:"How much cash can I bring into Brazil?",
+      conv_a2:"You may carry cash, but amounts above the equivalent of US$10,000 must be declared to customs on arrival and on departure. Declaring is a formality, not a tax, but failing to declare can lead to the money being seized and a fine. Rules and thresholds can change, so confirm the current limit before you travel with large sums.",
+      conv_q3:"Where do I get the best exchange rate?",
+      conv_a3:"Generally, withdrawing reais from a bank ATM with a low-fee foreign card, or using a multi-currency fintech account, beats exchanging cash at the airport. City-center exchange houses (casas de câmbio) are a reasonable middle option for cash. Compare the final amount you receive, including fees, rather than the headline rate.",
+      visa_extra:"A practical way to think about the 90/180 rule is to count backwards: on any given day, look at the previous 180 days and count how many of them you spent in Brazil. If that count is already at the cap for your nationality, you generally need time outside the country before a new stay is possible. Extensions are not automatic and are not guaranteed for every nationality, so the safest approach is to request the prorrogação well before day 90, keep your entry stamp and documents organized, and never let a border run to a neighboring country be your only plan — re-entry is always at the discretion of the officer who stamps your passport.",
+      visa_q1:"How do I request the 90-day extension?",
+      visa_a1:"The extension (prorrogação de prazo de estada) is requested through the Polícia Federal, usually starting with an online form and fee payment (a GRU payment slip), followed by an in-person appointment with your passport and proof of how you support yourself, such as bank statements or a return ticket. Start the process a few weeks before your 90 days expire; waiting until the last days risks running out of time. Exact steps and fees vary, so follow the current instructions on the Polícia Federal website.",
+      visa_q2:"What happens if I overstay?",
+      visa_a2:"Overstaying usually results in a fine charged per day beyond your allowed stay, up to a legal cap, payable when you leave or when you next deal with the Polícia Federal. Unpaid fines and repeated overstays can complicate future entries and residence applications. If you realize you have overstayed, it is generally better to regularize your situation with the Polícia Federal than to simply show up at the airport hoping nobody notices. Fine amounts are set by law and can change, so treat any specific figure you read online with caution.",
+      visa_q3:"I want to stay longer than 180 days. What are my options?",
+      visa_a3:"Longer stays normally require a residence authorization rather than tourist extensions. Common routes include Mercosur residence for citizens of member and associated countries, a digital nomad residence for remote workers with foreign income, work or study visas, and family reunification. Each has its own requirements and processing path, usually involving the Ministry of Justice and the Polícia Federal. Because eligibility depends heavily on nationality and circumstances, get advice for your specific case before your tourist stay runs out.",
+      guide_extra:"Two things catch almost every newcomer by surprise. First, foreign documents — birth certificates, diplomas, marriage certificates — usually need an apostille under the Hague Convention and then a sworn translation (tradução juramentada) done by a translator registered in Brazil before most agencies will accept them. Second, many signatures need to be recognized at a cartório, a notary office; it is a quick, inexpensive step once you know it exists, but skipping it is one of the most common reasons a process stalls. Planning for these two steps early, ideally before you leave your home country, saves weeks later.",
+      gfaq1_q:"What is a sworn translation, and when do I need one?",
+      gfaq1_a:"A tradução juramentada is an official translation produced by a public translator registered with a state Board of Trade (Junta Comercial). Brazilian agencies generally require it for foreign documents such as birth or marriage certificates, diplomas and police records. A regular translation, however accurate, is usually not accepted for official purposes. Prices follow state tables and are charged per page, so budget for it when preparing residence paperwork.",
+      gfaq2_q:"What does a cartório actually do?",
+      gfaq2_a:"A cartório is a notary and registry office. For foreigners, its most common roles are recognizing signatures (reconhecimento de firma), certifying copies of documents (autenticação), and registering declarations. Opening a signature card (abrir firma) at a cartório near your home makes later paperwork much faster, because the office can then verify your signature on the spot.",
+      gfaq3_q:"Can foreigners use the public health system (SUS)?",
+      gfaq3_a:"Yes. Brazil's public health system, SUS, provides care regardless of nationality, and emergency care is free for everyone, including tourists. Residents can also register for a SUS card (Cartão Nacional de Saúde) at a local health post with ID and proof of address, which makes routine appointments and vaccinations easier. Many residents still buy private health insurance for faster access to specialists, but SUS is the safety net underneath everything.",
+      meas_extra:"A few everyday formats differ from what many visitors expect. Dates are written day/month/year, so 03/04 means 3 April, not March 4. Numbers use a comma as the decimal separator and a dot for thousands: a price written R$ 1.234,56 is one thousand two hundred thirty-four reais and fifty-six centavos. Body weight and groceries are in kilograms and grams, liquids in liters and milliliters, and apartment sizes are advertised in square meters. Floors also trip people up: the térreo is the ground floor, and the primeiro andar is one flight up — the equivalent of the second floor in US counting.",
+      meas_q1:"How do I convert kilograms and pounds quickly?",
+      meas_a1:"One kilogram is about 2.2 pounds, so multiply kilos by 2.2 for a rough pound figure, or divide pounds by 2.2 to get kilos. A 70 kg person weighs about 154 lb, and a 500 g package is just over a pound. For cooking, Brazilian recipes measure ingredients by weight or by cups (xícaras) of 240 ml, which is close to a US cup.",
+      meas_q2:"What about liters and gallons?",
+      meas_a2:"Fuel, milk and soft drinks are sold by the liter. One liter is about 0.26 US gallons, so a 40-liter tank holds roughly 10.5 gallons. At the pump, prices are per liter, which makes Brazilian fuel look cheaper than it is to eyes used to gallon pricing — multiply by about 3.8 to compare with a US gallon price.",
+      meas_q3:"How are shoe sizes different for women and men?",
+      meas_a3:"Brazilian shoe numbering is the same scale for everyone, but the conversion differs: a US women's 8 is roughly a Brazilian 37–38, while a US men's 8 is about a 39–40. Because brands vary, use the table as a starting point and try shoes on when you can, especially running shoes, where a half-size matters.",
+      e_women:"Women's helpline (violence against women)",
+      e_humanrights:"Human rights hotline",
+      emerg_extra:"Two more numbers are worth saving before you need them. Dial 180 for the women's helpline (Central de Atendimento à Mulher), a free, confidential service for reporting violence against women and getting guidance, available around the clock. Dial 100 for the human rights hotline (Disque Direitos Humanos), which receives reports of human rights violations, including against children, elderly people and other vulnerable groups. Both services operate in Portuguese and can connect callers with local support networks. If someone is in immediate physical danger, always call 190 first and use these lines afterwards for reporting and support.",
+      emerg_q1:"What should I say when I call?",
+      emerg_a1:"Start with your location — city, neighborhood, street and a nearby landmark — then what happened, in short sentences. Useful phrases: Preciso de ajuda (I need help), É uma emergência (it is an emergency), Estou na rua... (I am on ... street), and Não falo português (I don't speak Portuguese). Stay on the line if you can; operators may keep you talking while help is dispatched, and your call can help locate you.",
+      emerg_q2:"Do these numbers work from a foreign phone?",
+      emerg_a2:"Yes, as long as your phone connects to a Brazilian network, whether through roaming or a local SIM. Emergency numbers are free and do not require credit. If you have no signal from your carrier, try anyway — phones can often place emergency calls through any available network. Saving the numbers in your contacts before you travel avoids having to search for them under stress.",
+      emerg_q3:"What if it is not an emergency?",
+      emerg_a3:"For non-urgent police reports, such as a stolen phone with no immediate danger, you can file a police report (boletim de ocorrência) online through your state police website in many states, or at a local police station (delegacia). For immigration questions, the Polícia Federal website and its 194 line are the right channel. Keeping emergency lines free for real emergencies helps everyone.",
       footer_left:"Brasil Toolkit — informational only, not legal or financial advice.",
       footer_right:"Exchange rates via a public rates API, refreshed on load."
     },
     es: {
       nav_tools:"Herramientas", nav_guide:"Guía",
-      ad_label:"Anuncio — 728×90", ad_side_label:"Anuncio<br>300×250",
       eyebrow:"Para extranjeros en Brasil",
       hero_h1:"Los trámites, resueltos.",
       hero_sub:"Cinco herramientas para quien vive, visita o se muda a Brasil: moneda, días de visa, trámites, medidas y números de emergencia — todo en un solo lugar.",
@@ -437,6 +571,58 @@
       emerg_intro:"Los números de emergencia de Brasil están divididos por servicio en lugar de combinarse en una sola línea como el 911 — saber cuál usar ahorra tiempo en una emergencia real. Todos los números de abajo son gratuitos, funcionan desde líneas fijas y móviles, y en la mayoría de los casos se puede llamar incluso sin un chip activo o saldo, de forma similar al 112 en la Unión Europea. Los operadores generalmente hablan solo portugués, así que si no hablas el idioma, decir tu ubicación con claridad y repetir palabras clave (como \"ambulância\" o \"polícia\") ayuda a que la respuesta llegue más rápido.",
       e_police:"Policía", e_ambulance:"Ambulancia (SAMU)", e_fire:"Bomberos",
       e_touristpolice:"Policía turística (Río)", e_federalpolice:"Policía Federal (inmigración)", e_civildefense:"Defensa civil",
+      side_title:"Bueno saber",
+      side_fact1:"<strong>Pix está en todas partes.</strong> El sistema de pago instantáneo de Brasil se acepta desde supermercados hasta vendedores ambulantes. Necesitas una cuenta bancaria brasileña para usarlo, así que los visitantes suelen depender de tarjetas y efectivo al principio.",
+      side_fact2:"<strong>Un poco de portugués ayuda mucho.</strong> Obrigado/obrigada (gracias), por favor (por favor), com licença (permiso) y a conta, por favor (la cuenta, por favor) cubren la mayoría de las situaciones diarias.",
+      side_fact3:"<strong>Cuatro husos horarios.</strong> La mayor parte del país, incluidos São Paulo, Río de Janeiro y Brasilia, usa la hora de Brasilia (UTC−3) y ya no aplica el horario de verano.",
+      side_fact4:"<strong>Revisa el voltaje.</strong> Los enchufes son tipo N y el voltaje es 127V en algunas ciudades y 220V en otras: verifica siempre antes de conectar algo que no sea bivoltaje.",
+      side_fact5:"<strong>La propina es modesta.</strong> Los restaurantes suelen agregar un 10% de servicio a la cuenta; pagarlo es lo habitual, y dejar propina extra es opcional.",
+      side_guides_title:"Empieza con una guía",
+      side_g1:"Cómo obtener un CPF siendo extranjero",
+      side_g2:"Cómo prorrogar tu estancia de turista",
+      side_g3:"Tu primera semana en Brasil: una lista práctica",
+      guides_h2:"Guías",
+      guides_desc:"Guías paso a paso más detalladas sobre los tres temas que más preguntan los recién llegados.",
+      guide1_d:"Qué es el CPF, quién lo necesita, los documentos a preparar y cómo solicitarlo en línea o en persona.",
+      guide2_d:"La regla de 90/180 días explicada, cómo funciona la prórroga en la Policía Federal y cuánto cuesta exceder la estancia.",
+      guide3_d:"Dinero, chips de teléfono, apps de transporte, seguridad, salud y las frases en portugués que más importan.",
+      conv_extra:"En el día a día, Brasil funciona con Pix, el sistema de pago instantáneo del banco central: facturas, alquileres, puestos de mercado e incluso vendedores de playa lo aceptan, y las transferencias se acreditan en segundos a cualquier hora. El detalle para los recién llegados es que Pix requiere una cuenta bancaria brasileña, así que hasta abrir una usarás sobre todo tarjetas y efectivo. Al pagar con tarjeta extranjera, elige siempre que te cobren en reales si la terminal ofrece tu moneda local: esa conversión de conveniencia suele costar bastante más que la tasa de mercado. Lleva algo de efectivo en billetes pequeños para lugares que solo aceptan efectivo, y recuerda que las grandes cantidades de efectivo que traigas al país deben declararse en aduana.",
+      conv_q1:"¿Qué es el impuesto IOF que veo en el resumen de mi tarjeta?",
+      conv_a1:"El IOF es un impuesto federal sobre operaciones financieras. Las compras realizadas en Brasil con una tarjeta emitida en el extranjero, y muchas transferencias internacionales, pagan IOF además del monto convertido, por lo que el total puede ser algunos puntos porcentuales mayor de lo que sugiere la tasa de cambio. La alícuota depende del tipo de operación y ha cambiado con los años, así que consulta las condiciones actuales de tu banco en lugar de guiarte por una cifra antigua.",
+      conv_q2:"¿Cuánto efectivo puedo traer a Brasil?",
+      conv_a2:"Puedes llevar efectivo, pero los montos superiores al equivalente de US$10.000 deben declararse en aduana al llegar y al salir. Declarar es un trámite, no un impuesto, pero no declarar puede llevar a que el dinero sea retenido y a una multa. Las reglas y los límites pueden cambiar, así que confirma el límite vigente antes de viajar con sumas grandes.",
+      conv_q3:"¿Dónde consigo la mejor tasa de cambio?",
+      conv_a3:"En general, retirar reales de un cajero bancario con una tarjeta extranjera de bajas comisiones, o usar una cuenta fintech multimoneda, rinde más que cambiar efectivo en el aeropuerto. Las casas de cambio del centro de la ciudad son una opción intermedia razonable para efectivo. Compara el monto final que recibes, incluidas las comisiones, y no solo la tasa anunciada.",
+      visa_extra:"Una forma práctica de entender la regla de 90/180 es contar hacia atrás: en cualquier día, mira los 180 días anteriores y cuenta cuántos pasaste en Brasil. Si esa cuenta ya llegó al tope para tu nacionalidad, en general necesitarás pasar un tiempo fuera del país antes de una nueva estancia. Las prórrogas no son automáticas ni están garantizadas para todas las nacionalidades, así que lo más seguro es solicitar la prórroga mucho antes del día 90, mantener organizados tu sello de entrada y tus documentos, y nunca depender solo de salir a un país vecino y volver: el reingreso siempre queda a criterio del agente que sella tu pasaporte.",
+      visa_q1:"¿Cómo solicito la prórroga de 90 días?",
+      visa_a1:"La prórroga del plazo de estancia se solicita ante la Policía Federal, normalmente empezando con un formulario en línea y el pago de una tasa (una guía GRU), seguido de una cita presencial con tu pasaporte y comprobantes de cómo te mantienes, como extractos bancarios o un pasaje de regreso. Empieza el trámite unas semanas antes de que venzan tus 90 días; esperar hasta los últimos días arriesga quedarte sin tiempo. Los pasos exactos y las tasas varían, así que sigue las instrucciones vigentes en el sitio de la Policía Federal.",
+      visa_q2:"¿Qué pasa si excedo mi estancia?",
+      visa_a2:"Exceder la estancia suele generar una multa por cada día de exceso, hasta un tope legal, pagadera al salir o en tu próximo trámite ante la Policía Federal. Las multas impagas y los excesos repetidos pueden complicar futuros ingresos y solicitudes de residencia. Si te das cuenta de que excediste tu plazo, en general es mejor regularizar tu situación ante la Policía Federal que presentarte en el aeropuerto esperando que nadie lo note. Los montos de las multas están fijados por ley y pueden cambiar, así que toma con cautela cualquier cifra específica que leas en internet.",
+      visa_q3:"Quiero quedarme más de 180 días. ¿Qué opciones tengo?",
+      visa_a3:"Las estancias más largas normalmente requieren una autorización de residencia, no prórrogas de turista. Las vías más comunes incluyen la residencia Mercosur para ciudadanos de países miembros y asociados, la residencia para nómadas digitales con ingresos del extranjero, visas de trabajo o estudio, y la reunificación familiar. Cada una tiene sus requisitos y su trámite, que suele involucrar al Ministerio de Justicia y a la Policía Federal. Como la elegibilidad depende mucho de la nacionalidad y de las circunstancias, busca asesoramiento para tu caso antes de que venza tu estancia de turista.",
+      guide_extra:"Dos cosas sorprenden a casi todo recién llegado. Primero, los documentos extranjeros — partidas de nacimiento, diplomas, certificados de matrimonio — suelen necesitar una apostilla según el Convenio de La Haya y luego una traducción jurada (tradução juramentada) hecha por un traductor registrado en Brasil antes de que la mayoría de los organismos los acepte. Segundo, muchas firmas deben reconocerse en un cartório, una oficina notarial; es un paso rápido y económico una vez que sabes que existe, pero omitirlo es una de las razones más comunes por las que un trámite se traba. Planificar estos dos pasos temprano, idealmente antes de salir de tu país, ahorra semanas después.",
+      gfaq1_q:"¿Qué es una traducción jurada y cuándo la necesito?",
+      gfaq1_a:"Una tradução juramentada es una traducción oficial realizada por un traductor público registrado en una Junta Comercial estatal. Los organismos brasileños suelen exigirla para documentos extranjeros como partidas de nacimiento o matrimonio, diplomas y antecedentes policiales. Una traducción común, por precisa que sea, normalmente no se acepta para fines oficiales. Los precios siguen tablas estatales y se cobran por página, así que inclúyela en tu presupuesto al preparar trámites de residencia.",
+      gfaq2_q:"¿Qué hace exactamente un cartório?",
+      gfaq2_a:"Un cartório es una oficina notarial y de registro. Para los extranjeros, sus funciones más comunes son reconocer firmas (reconhecimento de firma), certificar copias de documentos (autenticação) y registrar declaraciones. Abrir una ficha de firma (abrir firma) en un cartório cercano a tu casa acelera mucho los trámites posteriores, porque la oficina puede verificar tu firma en el momento.",
+      gfaq3_q:"¿Los extranjeros pueden usar el sistema público de salud (SUS)?",
+      gfaq3_a:"Sí. El sistema público de salud de Brasil, el SUS, atiende sin importar la nacionalidad, y la atención de emergencia es gratuita para todos, incluidos los turistas. Los residentes también pueden registrarse para obtener la tarjeta del SUS (Cartão Nacional de Saúde) en un puesto de salud local con identificación y comprobante de domicilio, lo que facilita consultas de rutina y vacunas. Muchos residentes contratan además un seguro de salud privado para acceder más rápido a especialistas, pero el SUS es la red de seguridad debajo de todo.",
+      meas_extra:"Algunos formatos cotidianos difieren de lo que muchos visitantes esperan. Las fechas se escriben día/mes/año, así que 03/04 significa 3 de abril, no 4 de marzo. Los números usan coma como separador decimal y punto para los miles: un precio escrito R$ 1.234,56 es mil doscientos treinta y cuatro reales con cincuenta y seis centavos. El peso corporal y los alimentos se miden en kilogramos y gramos, los líquidos en litros y mililitros, y los departamentos se anuncian en metros cuadrados. Los pisos también confunden: el térreo es la planta baja, y el primeiro andar está un piso arriba, equivalente al segundo piso en la cuenta de EE.UU.",
+      meas_q1:"¿Cómo convierto kilogramos y libras rápidamente?",
+      meas_a1:"Un kilogramo equivale a unas 2,2 libras, así que multiplica los kilos por 2,2 para una cifra aproximada en libras, o divide las libras por 2,2 para obtener kilos. Una persona de 70 kg pesa unas 154 lb, y un paquete de 500 g es algo más de una libra. Para cocinar, las recetas brasileñas miden por peso o por tazas (xícaras) de 240 ml, parecido a una taza de EE.UU.",
+      meas_q2:"¿Y los litros y galones?",
+      meas_a2:"El combustible, la leche y las gaseosas se venden por litro. Un litro equivale a unos 0,26 galones de EE.UU., así que un tanque de 40 litros contiene unos 10,5 galones. En la estación de servicio, los precios son por litro, lo que hace que el combustible brasileño parezca más barato de lo que es para ojos acostumbrados al precio por galón: multiplica por unos 3,8 para comparar con el precio por galón en EE.UU.",
+      meas_q3:"¿Cómo difieren las tallas de calzado para mujeres y hombres?",
+      meas_a3:"La numeración brasileña de calzado es la misma escala para todos, pero la conversión difiere: un 8 de mujer de EE.UU. equivale aproximadamente a un 37–38 brasileño, mientras que un 8 de hombre de EE.UU. es un 39–40. Como las marcas varían, usa la tabla como punto de partida y pruébate el calzado cuando puedas, sobre todo zapatillas para correr, donde medio número importa.",
+      e_women:"Línea de ayuda a la mujer (violencia contra la mujer)",
+      e_humanrights:"Línea de derechos humanos",
+      emerg_extra:"Dos números más vale la pena guardar antes de necesitarlos. Marca 180 para la línea de ayuda a la mujer (Central de Atendimento à Mulher), un servicio gratuito y confidencial para denunciar violencia contra la mujer y recibir orientación, disponible las 24 horas. Marca 100 para la línea de derechos humanos (Disque Direitos Humanos), que recibe denuncias de violaciones de derechos humanos, incluso contra niños, personas mayores y otros grupos vulnerables. Ambos servicios funcionan en portugués y pueden conectar a quien llama con redes locales de apoyo. Si alguien está en peligro físico inmediato, llama siempre primero al 190 y usa estas líneas después para denunciar y buscar apoyo.",
+      emerg_q1:"¿Qué debo decir cuando llame?",
+      emerg_a1:"Empieza por tu ubicación — ciudad, barrio, calle y un punto de referencia cercano — y luego qué pasó, en frases cortas. Frases útiles: Preciso de ajuda (necesito ayuda), É uma emergência (es una emergencia), Estou na rua... (estoy en la calle...) y Não falo português (no hablo portugués). Quédate en la línea si puedes; los operadores pueden mantenerte hablando mientras llega la ayuda, y tu llamada puede ayudar a ubicarte.",
+      emerg_q2:"¿Estos números funcionan desde un teléfono extranjero?",
+      emerg_a2:"Sí, siempre que tu teléfono se conecte a una red brasileña, ya sea por roaming o con un chip local. Los números de emergencia son gratuitos y no requieren saldo. Si no tienes señal de tu operadora, inténtalo igual: los teléfonos suelen poder hacer llamadas de emergencia a través de cualquier red disponible. Guardar los números en tus contactos antes de viajar evita tener que buscarlos bajo estrés.",
+      emerg_q3:"¿Y si no es una emergencia?",
+      emerg_a3:"Para denuncias policiales no urgentes, como un teléfono robado sin peligro inmediato, puedes registrar un boletim de ocorrência en línea en el sitio de la policía de tu estado en muchos estados, o en una comisaría local (delegacia). Para preguntas de inmigración, el sitio de la Policía Federal y su línea 194 son el canal correcto. Mantener las líneas de emergencia libres para emergencias reales ayuda a todos.",
       footer_left:"Brasil Toolkit — solo información, no es asesoría legal ni financiera.",
       footer_right:"Tasas de cambio vía una API pública, actualizadas al cargar."
     }
